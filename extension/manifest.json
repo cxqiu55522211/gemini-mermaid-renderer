@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini Mermaid 图表",
+  "version": "1.1.0",
+  "description": "在 Gemini 回复中自动显示 Mermaid 图表，优化中文流程图排版，支持查看源码和缩放。",
+  "minimum_chrome_version": "130",
+  "permissions": ["offscreen"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{
+    "matches": ["https://gemini.google.com/*"],
+    "js": ["content.js"],
+    "css": ["content.css"],
+    "run_at": "document_idle"
+  }],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; font-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none';"
+  }
+}
